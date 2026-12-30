@@ -137,6 +137,17 @@ namespace AdaptiveStorageNeolithicRenew.PickleSteps
             ctx.Assert(thing.LabelCap == label, "label is '" + thing.LabelCap + "', not '" + label + "'");
         }
 
+        [Then("the storage {string} made from {string} at \\({int}, {int}\\) allows {string} by default")]
+        public void StorageAllowsByDefault(PickleContext ctx, string defName, string stuffName, int x, int z, string itemDefName)
+        {
+            var thing = ThingAt(defName, stuffName, x, z) as IStoreSettingsParent;
+            ctx.Require(thing != null, defName + " made from " + stuffName + " at (" + x + ", " + z + ") is not a storage building");
+            var item = RequiredDef(ctx, itemDefName);
+            var settings = thing.GetStoreSettings();
+            ctx.Assert(settings != null && settings.AllowedToAccept(item),
+                defName + " made from " + stuffName + " does not allow " + itemDefName + " in its default storage settings");
+        }
+
         [When("I designate a {string} made from {string} at \\({int}, {int}\\)")]
         public async Task Designate(PickleContext ctx, string defName, string stuffName, int x, int z)
         {
