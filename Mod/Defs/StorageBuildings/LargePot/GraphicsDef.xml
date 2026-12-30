@@ -62,6 +62,121 @@
 		<randomSelectionWeight>0</randomSelectionWeight>
 	</AdaptiveStorage.GraphicsDef>
 
+	<!-- Open-pot variants displaying contained items cleanly inside the pot mouth (e.g. modded crops or player style choice) -->
+	<AdaptiveStorage.GraphicsDef Name="ASNeolithicLargePotOpenAbstract" Abstract="True">
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns>
+				<c0>
+					<rows>
+						<r0>
+							<drawOffset>(0,0,0.16)</drawOffset>
+							<stackBehaviour>Circle</stackBehaviour>
+							<stackOffsetFactor>0.18</stackOffsetFactor>
+						</r0>
+					</rows>
+				</c0>
+			</columns>
+		</itemGraphics>
+		<randomSelectionWeight>1</randomSelectionWeight>
+	</AdaptiveStorage.GraphicsDef>
+
+	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">
+		<defName>ASNeolithicLargePotOpen</defName>
+		<targetDef>ASNeolithicLargePot</targetDef>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>ASNeolithic/LargePot/LargePotBase</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+		</graphics>
+	</AdaptiveStorage.GraphicsDef>
+
+	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">
+		<defName>ASNeolithicLargePotHandles</defName>
+		<targetDef>ASNeolithicLargePot</targetDef>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>ASNeolithic/LargePot/LargePotHandles</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+		</graphics>
+	</AdaptiveStorage.GraphicsDef>
+
+	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">
+		<defName>ASNeolithicLargePotBanded</defName>
+		<targetDef>ASNeolithicLargePot</targetDef>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>ASNeolithic/LargePot/LargePotBanded</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+		</graphics>
+	</AdaptiveStorage.GraphicsDef>
+
+	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">
+		<defName>ASNeolithicLargePotStoneOpen</defName>
+		<targetDefs>
+			<li>ASNeolithicLargePotStone</li>
+		</targetDefs>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>ASNeolithic/LargePot/LargePotBaseStone</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+		</graphics>
+	</AdaptiveStorage.GraphicsDef>
+
+	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">
+		<defName>ASNeolithicLargePotStoneHandles</defName>
+		<targetDefs>
+			<li>ASNeolithicLargePotStone</li>
+		</targetDefs>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>ASNeolithic/LargePot/LargePotHandlesStone</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+		</graphics>
+	</AdaptiveStorage.GraphicsDef>
+
+	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">
+		<defName>ASNeolithicLargePotStoneBanded</defName>
+		<targetDefs>
+			<li>ASNeolithicLargePotStone</li>
+		</targetDefs>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>ASNeolithic/LargePot/LargePotBandedStone</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(2,2)</drawSize>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+		</graphics>
+	</AdaptiveStorage.GraphicsDef>
+
 	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotBase">
 		<defName>ASNeolithicLargePotAgave</defName>
 		<graphics>

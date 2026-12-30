@@ -63,5 +63,12 @@ Assert-True ($research.Count -eq 2) 'Two concrete research projects'
 Assert-True (@($research | Where-Object { $_.tags.li -contains 'TribalStart' }).Count -eq 1) 'Neolithic storage remains available to tribal starts'
 Assert-True ($defs.SelectNodes('/Defs/AdaptiveStorage.GraphicsDef[@MayRequire="Ludeon.RimWorld.Biotech"]').Count -eq 2) 'Biotech toxipotato graphics remain optional'
 
+foreach ($potVariant in 'ASNeolithicLargePotOpen','ASNeolithicLargePotHandles','ASNeolithicLargePotBanded','ASNeolithicLargePotStoneOpen','ASNeolithicLargePotStoneHandles','ASNeolithicLargePotStoneBanded') {
+    Assert-True ($null -ne $defs.SelectSingleNode("/Defs/AdaptiveStorage.GraphicsDef[defName='$potVariant']")) "LargePot variant $potVariant exists"
+}
+foreach ($tex in 'LargePotHandles.png','LargePotHandlesStone.png','LargePotBanded.png','LargePotBandedStone.png') {
+    Assert-True (Test-Path (Join-Path $mod "Textures/ASNeolithic/LargePot/$tex")) "LargePot variant texture $tex exists"
+}
+
 if ($script:findings.Count) { $script:findings; exit 1 }
 Write-Output 'PASS: Rule-OwnValues'
