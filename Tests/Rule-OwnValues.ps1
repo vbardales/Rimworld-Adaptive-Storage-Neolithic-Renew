@@ -40,6 +40,7 @@ foreach ($defName in $buildings) {
 }
 if ($thingDefs.ContainsKey('ASNeolithicChunkStorage')) {
     Assert-True ($thingDefs['ASNeolithicChunkStorage'].modExtensions.li.lockStorageSettingsToStuff -ceq 'true') 'Chunk stack locks storage to its stone stuff'
+    Assert-True (@($thingDefs['ASNeolithicChunkStorage'].building.defaultStorageSettings.filter.categories.li) -contains 'StoneChunks') 'Chunk stack enables StoneChunks in defaultStorageSettings'
 }
 
 $compatPath = Join-Path $mod 'Patches/ChunkBackCompatibility.xml'
