@@ -59,6 +59,30 @@ Feature: what a container shows of its contents
     And I wait 30 ticks
     Then I take a screenshot "large pot, berries"
 
+  Scenario: large pot open variants (wood and granite) displaying mixed raw food inside
+    Given a "ASNeolithicLargePot" is built at (141, 155)
+    And a "ASNeolithicLargePot" is built at (143, 155)
+    And a "ASNeolithicLargePot" is built at (145, 155)
+    And a "ASNeolithicLargePotStone" made from "ChunkGranite" is built at (141, 153)
+    And a "ASNeolithicLargePotStone" made from "ChunkGranite" is built at (143, 153)
+    And a "ASNeolithicLargePotStone" made from "ChunkGranite" is built at (145, 153)
+    When I spawn a "RawBerries" at (141, 155)
+    And I spawn a "RawCorn" at (141, 155)
+    And I spawn a "RawBerries" at (143, 155)
+    And I spawn a "RawCorn" at (143, 155)
+    And I spawn a "RawBerries" at (145, 155)
+    And I spawn a "RawCorn" at (145, 155)
+    And I spawn a "RawBerries" at (141, 153)
+    And I spawn a "RawCorn" at (141, 153)
+    And I spawn a "RawBerries" at (143, 153)
+    And I spawn a "RawCorn" at (143, 153)
+    And I spawn a "RawBerries" at (145, 153)
+    And I spawn a "RawCorn" at (145, 153)
+    And I zoom all the way in
+    And I move the camera to (143, 154)
+    And I wait 30 ticks
+    Then I take a screenshot "large pot open variants, wood and granite with mixed raw food"
+
   # The chunk stack does the opposite of the basket: it hides its contents and swaps its own sprite
   # at thresholds written into the GraphicsDef, one chunk stage 1, two stage 2, six stage 3. It
   # holds three per cell across two cells, so six is its full load. Chunks are spawned onto the
