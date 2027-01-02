@@ -4,9 +4,12 @@ All notable changes to this mod are documented here.
 
 ## [Unreleased]
 
+## [1.2.1] - 2027-01-02
+
 ### Fixed
 
 - Baskets and plinths: the item offsets are now written in each def. The inherited ones were not applied, so contained items were drawn outside the basket opening and off the plinth top. Checked in game with a Pickle run (stones inside the baskets, items on the plinths).
+- Stone chunk stack: a newly built stack accepts chunks of its own stone by default. Before, its storage filter started empty, so colonists brought nothing until the player ticked it.
 
 ## [1.2.0] - 2026-11-18
 
