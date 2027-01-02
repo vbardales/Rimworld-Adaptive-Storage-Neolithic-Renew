@@ -4,6 +4,8 @@
 		<targetDef>ASNeolithicLargePot</targetDef>
 		<showContainedItems>false</showContainedItems>
 		<allowedRequirement>All</allowedRequirement>
+		<!-- "All" is also true of an empty pot: without this, an empty pot would show one of the half-full drawings. -->
+		<minimumThingCount>1</minimumThingCount>
 	</AdaptiveStorage.GraphicsDef>
 
 	<AdaptiveStorage.GraphicsDef Name="ASNeolithicLargePotStoneBase" Abstract="True">
@@ -12,6 +14,8 @@
 		</targetDefs>
 		<showContainedItems>false</showContainedItems>
 		<allowedRequirement>All</allowedRequirement>
+		<!-- "All" is also true of an empty pot: without this, an empty pot would show one of the half-full drawings. -->
+		<minimumThingCount>1</minimumThingCount>
 	</AdaptiveStorage.GraphicsDef>
 
 	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotBase">
@@ -62,7 +66,8 @@
 		<randomSelectionWeight>0</randomSelectionWeight>
 	</AdaptiveStorage.GraphicsDef>
 
-	<!-- Open-pot variants displaying contained items cleanly inside the pot mouth (e.g. modded crops or player style choice) -->
+	<!-- Open pots: an empty pot, mixed contents, or food without a drawing of its own (modded crops). The items are shown in the mouth.
+	     A negative weight is tried after the positive ones: the drawings made for one food always come first. -->
 	<AdaptiveStorage.GraphicsDef Name="ASNeolithicLargePotOpenAbstract" Abstract="True">
 		<showContainedItems>true</showContainedItems>
 		<itemGraphics>
@@ -78,7 +83,7 @@
 				</c0>
 			</columns>
 		</itemGraphics>
-		<randomSelectionWeight>1</randomSelectionWeight>
+		<randomSelectionWeight>-1</randomSelectionWeight>
 	</AdaptiveStorage.GraphicsDef>
 
 	<AdaptiveStorage.GraphicsDef ParentName="ASNeolithicLargePotOpenAbstract">

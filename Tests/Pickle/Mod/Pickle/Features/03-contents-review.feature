@@ -63,6 +63,9 @@ Feature: what a container shows of its contents
     When I spawn a "RawBerries" at (145, 155)
     And I wait 30 ticks
     Then I take a screenshot "large pot, berries"
+    When I spawn a "RawCorn" at (145, 155)
+    And I wait 30 ticks
+    Then I take a screenshot "large pot, berries and corn"
     And every item lying on a storage is accepted by it
 
   Scenario: large pot open variants (wood and granite) displaying mixed raw food inside

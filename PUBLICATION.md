@@ -4,7 +4,7 @@ Publication sheet for Workshop item `3806101377`, updated for 1.2.0 on 2026-11-1
 The item already exists, so a game upload updates its files and tags but does not resend the description. The description is sent by the CI (`update_description`) from the Markdown block below, converted to BBCode (checked identical to the previous BBCode block on 2026-10-06).
 
 In-game Pickle pass of 2026-09-23 (`STATUS.md`, `Docs/runs/2026-09-23-tested-milestone.md`). The integrated tree follows upstream GitHub `main` at `2bc3fe4`, uses stone chunks as stuff,
-and has no continuation DLL or direct Harmony dependency. **The published version is `1.1.3`** (tag `v1.1.3` at `e47cceb`, 2026-10-11; `1.1.0` uploaded the content, `1.1.1` and `1.1.2` the header image and the fixes); **`1.2.0` (RimWorld 1.7 support) is in preparation** (`STATUS.md`, `workflow_stage`; section 6 holds its change note). What remains manual and belongs to the owner: the Steam comments and thanks, the gallery upload, and any change of visibility. The checklist for the next release is `Docs/RELEASE_TEMPLATE.md`.
+and has no continuation DLL or direct Harmony dependency. **The published version is `1.2.0`; `1.1.3` before it** (tag `v1.1.3` at `e47cceb`, 2026-10-11; `1.1.0` uploaded the content, `1.1.1` and `1.1.2` the header image and the fixes); **`1.2.1` is in preparation** (`STATUS.md`, `workflow_stage`; section 6 holds its change note). What remains manual and belongs to the owner: the Steam comments and thanks, the gallery upload, and any change of visibility. The checklist for the next release is `Docs/RELEASE_TEMPLATE.md`.
 
 ## Steam description
 
@@ -219,6 +219,18 @@ The new mod declares the old one as incompatible. Thanks!
 
 Steam change note for the integrated tree. It is an update to the existing item `3806101377`, uploaded by the manual workflow
 `.github/workflows/publish-tag.yml`, which reads the fenced block under the `### <version>` heading below.
+
+### 1.2.1
+
+```text
+[h3]1.2.1 - Baskets, plinths and chunk stacks[/h3]
+
+[list]
+[*]Baskets and plinths: items are now drawn inside the basket opening and on top of the plinth, instead of beside them.
+[*]Stone chunk stack: a newly built stack now accepts chunks of its own stone right away, without opening its storage settings. Stacks already built keep the settings you gave them.
+[*][url=https://github.com/vbardales/Rimworld-Adaptive-Storage-Neolithic-Renew/blob/main/CHANGELOG.md]Full changelog[/url]
+[/list]
+```
 
 ### 1.2.0
 

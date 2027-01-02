@@ -39,6 +39,12 @@ Feature: stone buildings use stone chunks as construction material
     And a "ASNeolithicChunkStorage" made from "ChunkGranite" is at (148, 155)
     And no errors were logged
 
+  Scenario: a newly built granite chunk stack allows granite chunks by default
+    Given the save "test-colony" is loaded
+    And a "ASNeolithicChunkStorage" made from "ChunkGranite" is built at (148, 155)
+    Then the storage "ASNeolithicChunkStorage" made from "ChunkGranite" at (148, 155) allows "ChunkGranite" by default
+    And no errors were logged
+
   @requires:Odyssey
   @review
   Scenario: vacstone works as material without a dedicated generated def

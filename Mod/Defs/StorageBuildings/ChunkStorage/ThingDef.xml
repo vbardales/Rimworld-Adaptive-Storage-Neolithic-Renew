@@ -28,6 +28,13 @@
 		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
 		<building>
 			<maxItemsInCell>4</maxItemsInCell>
+			<defaultStorageSettings>
+				<filter>
+					<categories>
+						<li>StoneChunks</li>
+					</categories>
+				</filter>
+			</defaultStorageSettings>
 		</building>
 		<modExtensions>
 			<li Class="AdaptiveStorage.Extension">
