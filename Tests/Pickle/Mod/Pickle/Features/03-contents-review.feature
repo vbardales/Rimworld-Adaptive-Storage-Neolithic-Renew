@@ -68,7 +68,8 @@ Feature: what a container shows of its contents
     Then I take a screenshot "large pot, berries and corn"
     And every item lying on a storage is accepted by it
 
-  Scenario: large pot open variants (wood and granite) displaying mixed raw food inside
+  # ASN_TestUndrawnFood lives in this test mod (Defs/UndrawnFood.xml): every raw food of the game has a drawing.
+  Scenario: large pot open variants (wood and granite) displaying a food without a drawing of its own
     Given a "ASNeolithicLargePot" is built at (141, 155)
     And a "ASNeolithicLargePot" is built at (143, 155)
     And a "ASNeolithicLargePot" is built at (145, 155)
@@ -76,22 +77,16 @@ Feature: what a container shows of its contents
     And a "ASNeolithicLargePotStone" made from "ChunkGranite" is built at (143, 153)
     And a "ASNeolithicLargePotStone" made from "ChunkGranite" is built at (145, 153)
     And every storage on the map accepts all it may hold
-    When I spawn a "RawBerries" at (141, 155)
-    And I spawn a "RawCorn" at (141, 155)
-    And I spawn a "RawBerries" at (143, 155)
-    And I spawn a "RawCorn" at (143, 155)
-    And I spawn a "RawBerries" at (145, 155)
-    And I spawn a "RawCorn" at (145, 155)
-    And I spawn a "RawBerries" at (141, 153)
-    And I spawn a "RawCorn" at (141, 153)
-    And I spawn a "RawBerries" at (143, 153)
-    And I spawn a "RawCorn" at (143, 153)
-    And I spawn a "RawBerries" at (145, 153)
-    And I spawn a "RawCorn" at (145, 153)
+    When I spawn a "ASN_TestUndrawnFood" at (141, 155)
+    And I spawn a "ASN_TestUndrawnFood" at (143, 155)
+    And I spawn a "ASN_TestUndrawnFood" at (145, 155)
+    And I spawn a "ASN_TestUndrawnFood" at (141, 153)
+    And I spawn a "ASN_TestUndrawnFood" at (143, 153)
+    And I spawn a "ASN_TestUndrawnFood" at (145, 153)
     And I zoom all the way in
     And I move the camera to (143, 154)
     And I wait 30 ticks
-    Then I take a screenshot "large pot open variants, wood and granite with mixed raw food"
+    Then I take a screenshot "large pot open variants, wood and granite with a crop of another mod"
     And every item lying on a storage is accepted by it
 
   # The chunk stack does the opposite of the basket: it hides its contents and swaps its own sprite

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Stands for a crop of another mod: a raw food the large pots have no drawing for. Test mod only, never published. -->
+	<ThingDef ParentName="PlantFoodRawBase">
+		<defName>ASN_TestUndrawnFood</defName>
+		<label>test crop</label>
+		<description>A raw food without a pot drawing of its own.</description>
+		<graphicData>
+			<texPath>Things/Item/Resource/PlantFoodRaw/Corn</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(255, 110, 110)</color>
+		</graphicData>
+		<statBases>
+			<MarketValue>1.1</MarketValue>
+		</statBases>
+		<ingestible>
+			<foodType>VegetableOrFruit</foodType>
+		</ingestible>
+	</ThingDef>
+</Defs>

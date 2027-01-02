@@ -66,10 +66,31 @@
 		<randomSelectionWeight>0</randomSelectionWeight>
 	</AdaptiveStorage.GraphicsDef>
 
-	<!-- Open pots: an empty pot, mixed contents, or food without a drawing of its own (modded crops). The items are shown in the mouth.
-	     A negative weight is tried after the positive ones: the drawings made for one food always come first. -->
+	<!-- Open pots: an empty pot, or food without a drawing of its own (modded crops). The items are shown in the mouth.
+	     A negative weight is tried after the positive ones, so the drawings made for one food come first, and before the
+	     pots of weight 0. The forbidden foods are all those with a drawing: mixed with anything, they keep the lid. -->
 	<AdaptiveStorage.GraphicsDef Name="ASNeolithicLargePotOpenAbstract" Abstract="True">
 		<showContainedItems>true</showContainedItems>
+		<forbiddenFilter>
+			<categories>
+				<li>MeatRaw</li>
+				<li>EggsUnfertilized</li>
+				<li>EggsFertilized</li>
+			</categories>
+			<thingDefs>
+				<li>RawAgave</li>
+				<li>RawBerries</li>
+				<li>RawCorn</li>
+				<li>RawFungus</li>
+				<li>RawPotatoes</li>
+				<li>RawRice</li>
+				<li>InsectJelly</li>
+				<li>Milk</li>
+				<li>Kibble</li>
+				<li>Pemmican</li>
+				<li MayRequire="Ludeon.RimWorld.Biotech">RawToxipotato</li>
+			</thingDefs>
+		</forbiddenFilter>
 		<itemGraphics>
 			<columns>
 				<c0>
