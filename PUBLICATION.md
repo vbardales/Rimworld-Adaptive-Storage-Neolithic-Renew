@@ -220,6 +220,20 @@ The new mod declares the old one as incompatible. Thanks!
 Steam change note for the integrated tree. It is an update to the existing item `3806101377`, uploaded by the manual workflow
 `.github/workflows/publish-tag.yml`, which reads the fenced block under the `### <version>` heading below.
 
+### 1.3.0
+
+```text
+[h3]1.3.0 - Large pots[/h3]
+
+[list]
+[*]Large pots, wooden and stone, have three open looks, picked at random for each pot: plain, with handles, banded.
+[*]A pot holding a food without a drawing of its own, such as the crop of another mod, now stays open and shows it.
+[*]A pot holding several foods keeps its lid, and a pot holding one food keeps the drawing of that food.
+[*]An empty pot is drawn empty.
+[*][url=https://github.com/vbardales/Rimworld-Adaptive-Storage-Neolithic-Renew/blob/main/CHANGELOG.md]Full changelog[/url]
+[/list]
+```
+
 ### 1.2.1
 
 ```text

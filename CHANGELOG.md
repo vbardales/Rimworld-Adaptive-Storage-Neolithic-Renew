@@ -4,6 +4,8 @@ All notable changes to this mod are documented here.
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-02
+
 ### Added
 
 - Large pots, wooden and stone: three open looks (plain, with handles, banded), picked at random for each pot. They are used for an empty pot, and show what is inside when the pot holds a food without a drawing of its own, such as a modded crop. A pot holding several foods keeps its lid.

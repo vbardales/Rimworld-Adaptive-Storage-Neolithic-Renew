@@ -7,8 +7,6 @@
 		<description>A raw food without a pot drawing of its own.</description>
 		<graphicData>
 			<texPath>Things/Item/Resource/PlantFoodRaw/Corn</texPath>
-			<graphicClass>Graphic_StackCount</graphicClass>
-			<color>(255, 110, 110)</color>
 		</graphicData>
 		<statBases>
 			<MarketValue>1.1</MarketValue>
