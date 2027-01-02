@@ -122,6 +122,28 @@ namespace AdaptiveStorageNeolithicRenew.PickleSteps
             ctx.Attach("spawned stuffed building", thing.LabelCap + " (" + defName + ", stuff " + stuffName + ")");
         }
 
+        // A storage that has just been built accepts nothing until the player ticks its filter, and the framework then draws
+        // whatever lies on it as unstored: beside the def's own offsets, and without the sprite chosen for the contents.
+        [Given("every storage on the map accepts all it may hold")]
+        public void AcceptAll(PickleContext ctx)
+        {
+            var storages = Find.CurrentMap.listerThings.AllThings.OfType<Building_Storage>().ToList();
+            ctx.Require(storages.Count > 0, "no storage building on the map");
+            foreach (var storage in storages)
+                if (storage.def.building.fixedStorageSettings != null)
+                    storage.settings.filter.CopyAllowancesFrom(storage.def.building.fixedStorageSettings.filter);
+        }
+
+        [Then("every item lying on a storage is accepted by it")]
+        public void AllAccepted(PickleContext ctx)
+        {
+            var held = Find.CurrentMap.listerThings.AllThings.OfType<Building_Storage>()
+                .SelectMany(storage => storage.slotGroup.HeldThings.Select(item => new { storage, item })).ToList();
+            ctx.Require(held.Count > 0, "no item lies on a storage");
+            var refused = held.Where(pair => !pair.storage.settings.AllowedToAccept(pair.item)).Select(pair => pair.item.def.defName + " on " + pair.storage.def.defName).ToList();
+            ctx.Assert(refused.Count == 0, "refused: " + string.Join(", ", refused));
+        }
+
         [Then("a {string} made from {string} is at \\({int}, {int}\\)")]
         public void StuffedThingIsAt(PickleContext ctx, string defName, string stuffName, int x, int z)
         {
